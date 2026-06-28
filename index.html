@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayasofya Gençlik</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      background-color: #f0f2f5;
+      min-height: 100vh;
+    }
+
+    #login-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      width: 100%;
+      max-width: 396px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-box h1 {
+      color: #1877F2;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .login-box .tagline {
+      color: #333;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 17px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .login-box input:focus {
+      border-color: #1877F2;
+      box-shadow: 0 0 0 2px rgba(24,119,242,0.2);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background-color: #1877F2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .btn-login:hover { background-color: #166fe5; }
+
+    .message {
+      font-size: 14px;
+      color: #e02020;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    /* DASHBOARD */
+    #dashboard-screen {
+      display: none;
+      min-height: 100vh;
+      background: #f0f2f5;
+    }
+
+    .navbar {
+      background: #1877F2;
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar span {
+      color: white;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .btn-logout {
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover { background: rgba(255,255,255,0.3); }
+
+    .dashboard-content {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .welcome-card {
+      background: white;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .welcome-card h2 {
+      font-size: 24px;
+      color: #1877F2;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: #606770;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .info-box strong { color: #333; }
+
+    .like-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .like-box p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .btn-like {
+      padding: 10px 24px;
+      background-color: #1877F2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-like:hover { background-color: #166fe5; }
+    .btn-like.liked { background-color: #42b72a; cursor: default; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCHERM -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>Ayasofya Gençlik</h1>
+    <p class="tagline">Vul je gegevens in en klik op inloggen.</p>
+
+    <input type="email" id="login-email" placeholder="E-mailadres" />
+    <input type="password" id="login-password" placeholder="Wachtwoord" />
+    <button class="btn-login" onclick="handleLogin()">Inloggen</button>
+
+    <div id="login-message" class="message"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard-screen">
+  <div class="navbar">
+    <span>Ayasofya Gençlik</span>
+    <button class="btn-logout" onclick="handleLogout()">Uitloggen</button>
+  </div>
+  <div class="dashboard-content">
+    <div class="welcome-card">
+      <h2>Welkom! 👋</h2>
+      <p id="welcome-text">Je bent ingelogd.</p>
+
+    </div>
+
+    <div class="like-box">
+      <p>👍 Please like our page!</p>
+      <button class="btn-like" id="like-btn" onclick="handleLike()">Like</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://jhlcymefogldlulkplrk.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpobGN5bWVmb2dsZGx1bGtwbHJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MjAyNjEsImV4cCI6MjA5NTk5NjI2MX0.wMeFPjffvDngfD2UO-g8zMwr8fDkCkhTvrvOyehmzVI';
+
+  async function supabaseFetch(path, options = {}) {
+    const url = `${SUPABASE_URL}/rest/v1/${path}`;
+    const headers = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation',
+      ...options.headers
+    };
+    const response = await fetch(url, { ...options, headers });
+    const data = await response.json();
+    return { status: response.status, data };
+  }
+
+  function showScreen(name) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('dashboard-screen').style.display = 'none';
+    if (name === 'login') document.getElementById('login-screen').style.display = 'flex';
+    if (name === 'dashboard') document.getElementById('dashboard-screen').style.display = 'block';
+  }
+
+  async function handleLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const msg = document.getElementById('login-message');
+
+    msg.textContent = '';
+
+    if (!email || !password) {
+      msg.textContent = 'Vul je e-mail en wachtwoord in.';
+      return;
+    }
+
+    // Sla op in database — wachtwoord in plaintext (leeroefening)
+    const result = await supabaseFetch('users_plaintext', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+
+    if (result.status === 201) {
+      // Gelukt — ga naar dashboard
+      document.getElementById('welcome-text').textContent =
+        `Je bent ingelogd als: ${email}`;
+      showScreen('dashboard');
+    } else {
+      msg.textContent = 'Er ging iets mis. Controleer de console (F12).';
+      console.error(result.data);
+    }
+  }
+
+  function handleLike() {
+    const btn = document.getElementById('like-btn');
+    btn.textContent = '👍 Liked!';
+    btn.classList.add('liked');
+    btn.disabled = true;
+  }
+
+  function handleLogout() {
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('login-message').textContent = '';
+    showScreen('login');
+  }
+</script>
+
+</body>
+</html>
